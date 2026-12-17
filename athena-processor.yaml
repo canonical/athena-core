@@ -35,8 +35,8 @@ processor:
               run: |
                 #!/bin/bash
                 set -e -u
-                pipx install hotsos &>/dev/null
-                pipx upgrade hotsos &>/dev/null
+                pipx install hotsos >/dev/null
+                pipx upgrade hotsos >/dev/null
                 tar -xf {{filepath}} -C {{basedir}} &>/dev/null || true
                 ~/.local/bin/hotsos --save --output-path hotsos-out --all-logs {{basedir}}/$(basename {{filepath}} .tar.xz)/ &>/dev/null || true
                 if [ -s hotsos-out/*/summary/full/yaml/hotsos-summary.all.yaml ]; then
@@ -50,8 +50,8 @@ processor:
               run: |
                 #!/bin/bash
                 set -e -u
-                pipx install hotsos &>/dev/null
-                pipx upgrade hotsos &>/dev/null
+                pipx install hotsos >/dev/null
+                pipx upgrade hotsos >/dev/null
                 tar -xf {{filepath}} -C {{basedir}} &>/dev/null || true
                 ~/.local/bin/hotsos --short --save --output-path hotsos-out --all-logs {{basedir}}/$(basename {{filepath}} .tar.xz)/ &>/dev/null || true
                 if [ -s hotsos-out/*/summary/short/yaml/hotsos-summary.all.yaml ]; then
