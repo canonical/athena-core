@@ -94,14 +94,17 @@ func RunReport(report *ReportToExecute) (map[string][]byte, error) {
 		} else {
 			ret, err = RunWithoutTimeout(report.BaseDir, script)
 		}
-		log.Debugf("Script '%s' on '%s' completed", scriptName, filepath.Base(report.FileName))
 		if err != nil {
-			log.Errorf("Error occurred (test) while running script: %s", err)
-			for _, line := range strings.Split(string(ret), "\n") {
-				log.Error(line)
+			log.Errorf("Script '%s' on '%s' failed: %s", scriptName, filepath.Base(report.FileName), err)
+			if scriptOutput := strings.TrimSpace(string(ret)); scriptOutput != "" {
+				log.Errorf("Output from script '%s':", scriptName)
+				for _, line := range strings.Split(scriptOutput, "\n") {
+					log.Error(line)
+				}
 			}
 			return nil, err
 		}
+		log.Debugf("Script '%s' on '%s' completed", scriptName, filepath.Base(report.FileName))
 		output[scriptName] = ret
 	}
 
